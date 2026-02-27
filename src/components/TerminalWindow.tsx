@@ -78,22 +78,28 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
         }}
         onDoubleClick={onMaximize}
       >
-        <div className="flex gap-2 absolute left-4">
+        <div className="flex gap-2 absolute left-4 group">
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onClose?.(); }}
-            className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] cursor-pointer hover:bg-[#ff5f56]/80 active:bg-[#bf4c45]"
-          />
+            className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] cursor-pointer hover:bg-[#ff5f56]/80 active:bg-[#bf4c45] flex items-center justify-center"
+          >
+            <span className="opacity-0 group-hover:opacity-100 text-[#7a1a12] leading-none" style={{ fontSize: '8px', fontWeight: 900 }}>✕</span>
+          </div>
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onMinimize?.(); }}
-            className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] cursor-pointer hover:bg-[#ffbd2e]/80 active:bg-[#d19a20]"
-          />
+            className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] cursor-pointer hover:bg-[#ffbd2e]/80 active:bg-[#d19a20] flex items-center justify-center"
+          >
+            <span className="opacity-0 group-hover:opacity-100 text-[#7a5800] leading-none" style={{ fontSize: '8px', fontWeight: 900 }}>−</span>
+          </div>
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onMaximize?.(); }}
-            className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] cursor-pointer hover:bg-[#27c93f]/80 active:bg-[#208b22]"
-          />
+            className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] cursor-pointer hover:bg-[#27c93f]/80 active:bg-[#208b22] flex items-center justify-center"
+          >
+            <span className="opacity-0 group-hover:opacity-100 text-[#0a4d17] leading-none" style={{ fontSize: '8px', fontWeight: 900 }}>+</span>
+          </div>
         </div>
         <div className="w-full text-center text-gray-400 text-xs font-medium font-sans select-none">
           {title}

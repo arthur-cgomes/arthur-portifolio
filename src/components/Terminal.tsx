@@ -4,7 +4,7 @@ import TerminalWindow, { WIN_W, WIN_H } from './TerminalWindow';
 import MainTerminalContent from './MainTerminalContent';
 import Dock, { WindowState } from './Dock';
 import Markdown from 'react-markdown';
-import { aboutContent, techContent, projectsContent } from '../data/content';
+import { aboutContent, techContent, projectsContent, contactContent, experienceContent } from '../data/content';
 
 const STAGGER = 30;
 
@@ -37,6 +37,8 @@ const Terminal: React.FC = () => {
     { id: 'sobre', title: 'sobre-mim — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: aboutContent },
     { id: 'tecnologias', title: 'tecnologias — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: techContent },
     { id: 'projetos', title: 'projetos — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: projectsContent },
+    { id: 'contato', title: 'contato — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: contactContent },
+    { id: 'experiencia', title: 'experiencia — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: experienceContent },
   ]);
 
   const [activeWindowId, setActiveWindowId] = useState<string>('main');

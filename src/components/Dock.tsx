@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Terminal, User, Code, Folder } from 'lucide-react';
+import { Terminal, User, Code, Folder, Mail, Briefcase } from 'lucide-react';
 
 export interface WindowState {
   id: string;
@@ -24,6 +24,8 @@ const Dock: React.FC<DockProps> = ({ windows, onDockItemClick }) => {
       case 'sobre': return <User size={24} />;
       case 'tecnologias': return <Code size={24} />;
       case 'projetos': return <Folder size={24} />;
+      case 'contato': return <Mail size={24} />;
+      case 'experiencia': return <Briefcase size={24} />;
       default: return <Terminal size={24} />;
     }
   };
