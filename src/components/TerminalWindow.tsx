@@ -1,80 +1,99 @@
-import React, { ReactNode } from 'react';
-import { motion } from 'motion/react';
+import React, { ReactNode, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useDragControls, animate } from 'motion/react';
+
+export const WIN_W = 650;
+export const WIN_H = 420;
 
 interface TerminalWindowProps {
   children: ReactNode;
   title: string;
+  initialX: number;
+  initialY: number;
+  zIndex: number;
   onClose?: () => void;
   onMinimize?: () => void;
   onMaximize?: () => void;
   isMaximized?: boolean;
   isActive?: boolean;
   onClick?: () => void;
-  className?: string;
-  style?: React.CSSProperties;
-  offsetX?: string | number;
-  offsetY?: string | number;
 }
 
-const TerminalWindow: React.FC<TerminalWindowProps> = ({ 
-  children, 
-  title, 
-  onClose, 
+const TerminalWindow: React.FC<TerminalWindowProps> = ({
+  children,
+  title,
+  initialX,
+  initialY,
+  zIndex,
+  onClose,
   onMinimize,
   onMaximize,
   isMaximized = false,
   isActive = true,
   onClick,
-  className = "",
-  style = {},
-  offsetX,
-  offsetY
 }) => {
+  const dragControls = useDragControls();
+  const x = useMotionValue(initialX);
+  const y = useMotionValue(initialY);
+  const didMaximize = useRef(false);
+
+  useEffect(() => {
+    if (isMaximized) {
+      didMaximize.current = true;
+      animate(x, 0, { duration: 0.3, ease: 'easeInOut' });
+      animate(y, 0, { duration: 0.3, ease: 'easeInOut' });
+    } else if (didMaximize.current) {
+      animate(x, initialX, { duration: 0.3, ease: 'easeInOut' });
+      animate(y, initialY, { duration: 0.3, ease: 'easeInOut' });
+    }
+  }, [isMaximized]);
+
   return (
-    <motion.div 
-      initial={{ 
-        opacity: 0, 
-        scale: 0.95,
-        x: offsetX || "-50%", 
-        y: offsetY || "-50%" 
-      }}
-      animate={{ 
-        opacity: 1, 
-        scale: 1,
-        x: isMaximized ? 0 : (offsetX || "-50%"),
-        y: isMaximized ? 0 : (offsetY || "-50%"),
-        width: isMaximized ? "100vw" : undefined,
-        height: isMaximized ? "100vh" : undefined,
-        top: isMaximized ? 0 : undefined,
-        left: isMaximized ? 0 : undefined,
-        borderRadius: isMaximized ? 0 : "0.75rem", // rounded-xl is 0.75rem
-      }}
+    <motion.div
+      drag={!isMaximized}
+      dragControls={dragControls}
+      dragListener={false}
+      dragMomentum={false}
+      dragElastic={0}
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1, borderRadius: isMaximized ? 0 : '0.75rem' }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      transition={{ duration: 0.3, ease: 'easeInOut' }}
       className={`bg-[#1e1e1e] shadow-2xl overflow-hidden flex flex-col font-mono text-[#33ff00] border border-white/10 ${
-        isMaximized ? 'fixed inset-0 z-50' : `rounded-xl ${className}`
+        isMaximized ? 'fixed inset-0' : 'absolute rounded-xl'
       }`}
-      style={!isMaximized ? style : {}}
+      style={
+        isMaximized
+          ? { x, y, zIndex }
+          : { x, y, zIndex, width: WIN_W, height: WIN_H }
+      }
       onClick={onClick}
     >
       {/* Title Bar */}
-      <div className="h-8 bg-[#2d2d2d] flex items-center px-4 relative border-b border-black/20 shrink-0" onDoubleClick={onMaximize}>
-        <div className="flex gap-2 absolute left-4 group">
-          <div 
+      <div
+        className={`h-8 bg-[#2d2d2d] flex items-center px-4 relative border-b border-black/20 shrink-0 select-none ${
+          !isMaximized ? 'cursor-grab active:cursor-grabbing' : ''
+        }`}
+        onPointerDown={(e) => {
+          if (!isMaximized) dragControls.start(e);
+        }}
+        onDoubleClick={onMaximize}
+      >
+        <div className="flex gap-2 absolute left-4">
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onClose?.(); }}
-            className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] cursor-pointer hover:bg-[#ff5f56]/80 active:bg-[#bf4c45] flex items-center justify-center"
-          >
-          </div>
-          <div 
+            className="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] cursor-pointer hover:bg-[#ff5f56]/80 active:bg-[#bf4c45]"
+          />
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onMinimize?.(); }}
-            className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] cursor-pointer hover:bg-[#ffbd2e]/80 active:bg-[#d19a20] flex items-center justify-center"
-          >
-          </div>
-          <div 
+            className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] cursor-pointer hover:bg-[#ffbd2e]/80 active:bg-[#d19a20]"
+          />
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onMaximize?.(); }}
-            className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] cursor-pointer hover:bg-[#27c93f]/80 active:bg-[#208b22] flex items-center justify-center"
-          >
-          </div>
+            className="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] cursor-pointer hover:bg-[#27c93f]/80 active:bg-[#208b22]"
+          />
         </div>
         <div className="w-full text-center text-gray-400 text-xs font-medium font-sans select-none">
           {title}

@@ -1,10 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import TerminalWindow from './TerminalWindow';
+import TerminalWindow, { WIN_W, WIN_H } from './TerminalWindow';
 import MainTerminalContent from './MainTerminalContent';
 import Dock, { WindowState } from './Dock';
 import Markdown from 'react-markdown';
 import { aboutContent, techContent, projectsContent } from '../data/content';
+
+const STAGGER = 30;
+
+const EASTER_EGG_PHRASES = [
+  '$ git commit -m "🙏🏻"',
+  "It's not a bug, it's a feature!",
+  'rm -rf node_modules && npm install',
+  '$ sudo make me a sandwich',
+  'Works on my machine ¯\\_(ツ)_/¯',
+  '99 little bugs in the code...',
+  'Have you tried turning it off and on again?',
+  'Stack Overflow: a hidden dependency',
+  '// TODO: fix this later (3 years ago)',
+  'Deploy on Friday 😈',
+  "Estimated: 2h | Actual: 2 weeks",
+  "console.log('chegou aqui?')",
+  'undefined is not a function',
+  "Why is it working? I didn't change anything.",
+  'CSS: 2 bugs fixed, 5 new ones created',
+  'git blame → git shame',
+  '$ git stash && git stash drop && git cry',
+  'It works in dev. Ship it.',
+  "Senior dev: it's a skill issue",
+  '{ } !== []',
+];
 
 const Terminal: React.FC = () => {
   const [windows, setWindows] = useState<WindowState[]>([
@@ -16,48 +41,41 @@ const Terminal: React.FC = () => {
 
   const [activeWindowId, setActiveWindowId] = useState<string>('main');
 
-  // Easter Egg State
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const phrases = [
-    '$ git commit -m "🙏🏻"',
-    "It's not a bug, it's a feature!",
-    "rm -rf node_modules && npm install"
-  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
-    }, 5000);
+      setCurrentPhraseIndex((prev) => (prev + 1) % EASTER_EGG_PHRASES.length);
+    }, 4000);
     return () => clearInterval(interval);
   }, []);
 
   const areAllWindowsClosed = windows.every(w => !w.isOpen || w.isMinimized);
 
   const handleOpenWindow = (id: string) => {
-    setWindows(prev => prev.map(w => 
+    setWindows(prev => prev.map(w =>
       w.id === id ? { ...w, isOpen: true, isMinimized: false } : w
     ));
     setActiveWindowId(id);
   };
 
   const handleCloseWindow = (id: string) => {
-    setWindows(prev => prev.map(w => 
+    setWindows(prev => prev.map(w =>
       w.id === id ? { ...w, isOpen: false, isMaximized: false } : w
     ));
     if (activeWindowId === id) {
-      // Find another open window to focus, or default to main if open, or null
-      setActiveWindowId('main'); // fallback
+      setActiveWindowId('main');
     }
   };
 
   const handleMinimizeWindow = (id: string) => {
-    setWindows(prev => prev.map(w => 
+    setWindows(prev => prev.map(w =>
       w.id === id ? { ...w, isMinimized: true } : w
     ));
   };
 
   const handleMaximizeWindow = (id: string) => {
-    setWindows(prev => prev.map(w => 
+    setWindows(prev => prev.map(w =>
       w.id === id ? { ...w, isMaximized: !w.isMaximized } : w
     ));
     setActiveWindowId(id);
@@ -70,13 +88,11 @@ const Terminal: React.FC = () => {
     if (!window.isOpen) {
       handleOpenWindow(id);
     } else if (window.isMinimized) {
-      setWindows(prev => prev.map(w => 
+      setWindows(prev => prev.map(w =>
         w.id === id ? { ...w, isMinimized: false } : w
       ));
       setActiveWindowId(id);
     } else {
-      // If already open and focused, maybe minimize? Or just focus?
-      // macOS behavior: if focused, nothing happens or minimize. Let's just focus.
       if (activeWindowId === id) {
         handleMinimizeWindow(id);
       } else {
@@ -89,12 +105,6 @@ const Terminal: React.FC = () => {
     setActiveWindowId(id);
   };
 
-  // Helper to get z-index. Active window should be highest.
-  const getZIndex = (id: string) => {
-    if (id === activeWindowId) return 30;
-    return 10; // Base z-index
-  };
-
   return (
     <div className="fixed inset-0 w-screen h-screen bg-black overflow-hidden">
       {/* Background Easter Egg */}
@@ -105,11 +115,11 @@ const Terminal: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 0.3, scale: 1 }}
             exit={{ opacity: 0, scale: 1.1 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
             className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
           >
             <h1 className="font-mono text-[#33ff00] text-2xl md:text-4xl font-bold text-center px-4 select-none">
-              {phrases[currentPhraseIndex]}
+              {EASTER_EGG_PHRASES[currentPhraseIndex]}
             </h1>
           </motion.div>
         )}
@@ -120,70 +130,54 @@ const Terminal: React.FC = () => {
           if (!window.isOpen || window.isMinimized) return null;
 
           const isMain = window.type === 'main';
-          
-          // Calculate offsets
-          const offsetX = `-${50 - (index * 2)}%`;
-          const offsetY = `-${50 - (index * 2)}%`;
-          
-          // Positioning logic:
-          // Moved entirely to inline styles to avoid Tailwind conflicts
-          // Centering + Offset calculation based on index
-          const positionStyle: React.CSSProperties = {
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            zIndex: activeWindowId === window.id ? 50 : 10 + index,
-            width: '100%',
-            maxWidth: '650px',
-            height: '420px'
-          };
+          const initialX = Math.max(10, (globalThis.innerWidth - WIN_W) / 2 + index * STAGGER);
+          const initialY = Math.max(10, (globalThis.innerHeight - WIN_H) / 2 - 30 + index * STAGGER);
 
           return (
             <TerminalWindow
               key={window.id}
               title={window.title}
+              initialX={initialX}
+              initialY={initialY}
+              zIndex={activeWindowId === window.id ? 50 : 10 + index}
               onClose={() => handleCloseWindow(window.id)}
               onMinimize={() => handleMinimizeWindow(window.id)}
               onMaximize={() => handleMaximizeWindow(window.id)}
               isMaximized={window.isMaximized}
               isActive={activeWindowId === window.id}
               onClick={() => handleWindowClick(window.id)}
-              className=""
-              style={positionStyle}
-              offsetX={offsetX}
-              offsetY={offsetY}
             >
               {isMain ? (
-                <MainTerminalContent 
-                  onNavigate={handleOpenWindow} 
+                <MainTerminalContent
+                  onNavigate={handleOpenWindow}
                   isActive={activeWindowId === window.id}
                 />
               ) : (
-                 <div className="markdown-body text-[#33ff00] h-full outline-none">
-                    <Markdown
-                        components={{
-                            h1: ({node, ...props}) => <h1 className="text-xl font-bold mb-4 text-white/90 border-b border-white/20 pb-2" {...props} />,
-                            h2: ({node, ...props}) => <h2 className="text-lg font-bold mt-6 mb-2 text-white/80" {...props} />,
-                            p: ({node, ...props}) => <p className="mb-4 leading-relaxed opacity-90" {...props} />,
-                            ul: ({node, ...props}) => <ul className="list-disc list-inside mb-4 ml-4" {...props} />,
-                            li: ({node, ...props}) => <li className="mb-1" {...props} />,
-                            strong: ({node, ...props}) => <strong className="text-white font-bold" {...props} />,
-                            hr: ({node, ...props}) => <hr className="border-white/20 my-6" {...props} />,
-                        }}
+                <div className="markdown-body text-[#33ff00] h-full outline-none">
+                  <Markdown
+                    components={{
+                      h1: ({node, ...props}) => <h1 className="text-xl font-bold mb-4 text-white/90 border-b border-white/20 pb-2" {...props} />,
+                      h2: ({node, ...props}) => <h2 className="text-lg font-bold mt-6 mb-2 text-white/80" {...props} />,
+                      p: ({node, ...props}) => <p className="mb-4 leading-relaxed opacity-90" {...props} />,
+                      ul: ({node, ...props}) => <ul className="list-disc list-inside mb-4 ml-4" {...props} />,
+                      li: ({node, ...props}) => <li className="mb-1" {...props} />,
+                      strong: ({node, ...props}) => <strong className="text-white font-bold" {...props} />,
+                      hr: ({node, ...props}) => <hr className="border-white/20 my-6" {...props} />,
+                    }}
+                  >
+                    {window.content || ''}
+                  </Markdown>
+                  <div className="mt-8 mb-4">
+                    <button
+                      onClick={() => handleCloseWindow(window.id)}
+                      className="group flex items-center gap-2 text-[#33ff00] hover:bg-[#33ff00] hover:text-black px-3 py-1 rounded transition-colors outline-none focus:bg-[#33ff00] focus:text-black cursor-pointer"
                     >
-                      {window.content || ''}
-                    </Markdown>
-                     <div className="mt-8 mb-4">
-                      <button
-                        onClick={() => handleCloseWindow(window.id)}
-                        className="group flex items-center gap-2 text-[#33ff00] hover:bg-[#33ff00] hover:text-black px-3 py-1 rounded transition-colors outline-none focus:bg-[#33ff00] focus:text-black cursor-pointer"
-                      >
-                        <span>[</span>
-                        <span className="font-bold">Voltar para o menu</span>
-                        <span>]</span>
-                      </button>
-                    </div>
-                 </div>
+                      <span>[</span>
+                      <span className="font-bold">Voltar para o menu</span>
+                      <span>]</span>
+                    </button>
+                  </div>
+                </div>
               )}
             </TerminalWindow>
           );
