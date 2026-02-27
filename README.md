@@ -1,20 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Arthur Gomes | Terminal
 
-# Run and deploy your AI Studio app
+Um portfólio interativo que simula um ambiente desktop macOS com janelas de terminal. O visitante interage com um prompt que exibe o menu de navegação via teclado ou mouse.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/193a0bf8-3b52-45af-a84d-633767a1afb3
+- **React 19** + **TypeScript**
+- **Vite 6**
+- **Tailwind CSS v4** (integração via plugin Vite, sem arquivo de config)
+- **Motion** (`motion/react`) — animações de entrada/saída das janelas
+- **Lucide React** — ícones do Dock
+- **React Markdown** — renderização do conteúdo das seções
 
-## Run Locally
+## Setup
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev       # localhost:3000
+```
 
+## Scripts
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+| Script | Descrição |
+|--------|-----------|
+| `npm run dev` | Inicia servidor de desenvolvimento na porta 3000 |
+| `npm run build` | Build de produção |
+| `npm run preview` | Visualiza o build localmente |
+| `npm run lint` | Type-check via `tsc --noEmit` |
+| `npm run clean` | Remove a pasta `dist/` |
+
+## Editar conteúdo do portfólio
+
+Todo o conteúdo das seções (**Sobre Mim**, **Tecnologias**, **Projetos**) está em `src/data/content.ts` como template literals Markdown. Edite esse arquivo para atualizar o portfólio.
+
+## Easter egg
+
+Ao minimizar ou fechar todas as janelas, uma frase rotativa aparece no fundo da tela em verde terminal.
