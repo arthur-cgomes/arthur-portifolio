@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import TerminalWindow from './TerminalWindow';
 import MainTerminalContent from './MainTerminalContent';
 import Dock, { WindowState } from './Dock';
@@ -15,6 +15,23 @@ const Terminal: React.FC = () => {
   ]);
 
   const [activeWindowId, setActiveWindowId] = useState<string>('main');
+
+  // Easter Egg State
+  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
+  const phrases = [
+    '$ git commit -m "🙏🏻"',
+    "It's not a bug, it's a feature!",
+    "rm -rf node_modules && npm install"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const areAllWindowsClosed = windows.every(w => !w.isOpen || w.isMinimized);
 
   const handleOpenWindow = (id: string) => {
     setWindows(prev => prev.map(w => 
@@ -80,11 +97,33 @@ const Terminal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 w-screen h-screen bg-black overflow-hidden">
+      {/* Background Easter Egg */}
+      <AnimatePresence mode="wait">
+        {areAllWindowsClosed && (
+          <motion.div
+            key={currentPhraseIndex}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 0.3, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none z-0"
+          >
+            <h1 className="font-mono text-[#33ff00] text-2xl md:text-4xl font-bold text-center px-4 select-none">
+              {phrases[currentPhraseIndex]}
+            </h1>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <AnimatePresence>
         {windows.map((window, index) => {
           if (!window.isOpen || window.isMinimized) return null;
 
           const isMain = window.type === 'main';
+          
+          // Calculate offsets
+          const offsetX = `-${50 - (index * 2)}%`;
+          const offsetY = `-${50 - (index * 2)}%`;
           
           // Positioning logic:
           // Moved entirely to inline styles to avoid Tailwind conflicts
@@ -93,7 +132,6 @@ const Terminal: React.FC = () => {
             position: 'absolute',
             top: '50%',
             left: '50%',
-            transform: `translate(-${50 - (index * 2)}%, -${50 - (index * 2)}%)`,
             zIndex: activeWindowId === window.id ? 50 : 10 + index,
             width: '100%',
             maxWidth: '650px',
@@ -112,6 +150,8 @@ const Terminal: React.FC = () => {
               onClick={() => handleWindowClick(window.id)}
               className=""
               style={positionStyle}
+              offsetX={offsetX}
+              offsetY={offsetY}
             >
               {isMain ? (
                 <MainTerminalContent 

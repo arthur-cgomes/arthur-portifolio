@@ -12,6 +12,8 @@ interface TerminalWindowProps {
   onClick?: () => void;
   className?: string;
   style?: React.CSSProperties;
+  offsetX?: string | number;
+  offsetY?: string | number;
 }
 
 const TerminalWindow: React.FC<TerminalWindowProps> = ({ 
@@ -24,14 +26,23 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
   isActive = true,
   onClick,
   className = "",
-  style = {}
+  style = {},
+  offsetX,
+  offsetY
 }) => {
   return (
     <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ 
+        opacity: 0, 
+        scale: 0.95,
+        x: offsetX || "-50%", 
+        y: offsetY || "-50%" 
+      }}
       animate={{ 
         opacity: 1, 
         scale: 1,
+        x: isMaximized ? 0 : (offsetX || "-50%"),
+        y: isMaximized ? 0 : (offsetY || "-50%"),
         width: isMaximized ? "100vw" : undefined,
         height: isMaximized ? "100vh" : undefined,
         top: isMaximized ? 0 : undefined,
