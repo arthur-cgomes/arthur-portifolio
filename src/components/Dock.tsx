@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Terminal, User, Code, Folder, Mail, Briefcase } from 'lucide-react';
+import { Terminal, User, Code, Folder, Mail, Briefcase, GraduationCap } from 'lucide-react';
 
 export interface WindowState {
   id: string;
@@ -26,6 +26,7 @@ const Dock: React.FC<DockProps> = ({ windows, onDockItemClick }) => {
       case 'projetos': return <Folder size={24} />;
       case 'contato': return <Mail size={24} />;
       case 'experiencia': return <Briefcase size={24} />;
+      case 'cursos': return <GraduationCap size={24} />;
       default: return <Terminal size={24} />;
     }
   };
@@ -49,12 +50,10 @@ const Dock: React.FC<DockProps> = ({ windows, onDockItemClick }) => {
               {getIcon(window.id)}
             </div>
             
-            {/* Indicator dot for open apps */}
             {window.isOpen && (
               <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full"></div>
             )}
 
-            {/* Tooltip */}
             <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-black/80 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10">
               {window.title.split(' —')[0]}
             </div>

@@ -2,14 +2,15 @@ export const aboutContent = `
 # Sobre Mim
 
 **Arthur Gomes** — Back-End Developer @ ClubPetro
-Itabira, MG, Brasil | Remoto
+Itabira, MG, Brasil | Remoto · Inglês B1
 
-Apaixonado por construir sistemas escaláveis, automatizar fluxos e explorar arquiteturas cloud.
+Apaixonado por construir sistemas escaláveis e bem arquitetados — Clean Architecture,
+microsserviços, mensageria e automação de fluxos com AI agents.
 Foco em performance, observabilidade e soluções orientadas ao negócio.
 
 ## Formação
-- **Graduação** em Análise e Desenvolvimento de Sistemas — Estácio (2022–2024) · Nota 9,60
-- **Pós-graduação** em Ciência de Dados e Inteligência Artificial — UNINTER (2025)
+- **Graduação** em Análise e Desenvolvimento de Sistemas — Estácio (2022–2024)
+- **Pós-graduação** em Ciência de Dados e Inteligência Artificial — Uninter (2025)
 
 ---
 `;
@@ -17,25 +18,33 @@ Foco em performance, observabilidade e soluções orientadas ao negócio.
 export const techContent = `
 # Tecnologias
 
-## Linguagens & Ecossistema
-- **JavaScript** (ES6+) · **TypeScript** · **Node.js** · **Python**
+## Linguagens
+- **TypeScript** · **JavaScript** · **Node.js** · **Python**
 
-## Arquitetura, Cloud & Infraestrutura
-- **Google Cloud Platform (GCP)** · **AWS** · **Linux**
-- Microserviços · Monolitos & Monorepos · Messaging & Queues
-- **Kubernetes** · **Docker** · CI/CD
+## Cloud & Infra
+- **GCP** · **AWS** · **Docker** · **Kubernetes** · **GKE** · **EKS**
+- **Cloud Functions** · **Serverless** · **Cloud Tasks** · **Pub/Sub**
+- **Bucket** · **S3** · CI/CD · Linux
 
-## Frameworks & Runtime
-- **NestJS** · **Express** · **Fastify**
+## Frameworks
+- **NestJS** · **Express** · **Fastify** · **React**
 
-## Bancos de Dados & BaaS
-- **PostgreSQL** · **MySQL** · **MongoDB** · **Supabase** · **Redis**
+## Bancos & ORMs
+- **PostgreSQL** · **MySQL** · **MongoDB** · **Redis** · **Supabase**
+- **TypeORM** · **Prisma** · **Drizzle** · **SQL**
 
-## Observabilidade
-- **Prometheus** · **Grafana** · **Zabbix**
+## Mensageria & Observabilidade
+- **Kafka** · **RabbitMQ** · **SQS** · **SNS** · **Prometheus** · **Grafana** · **Zabbix**
 
-## Ferramentas & Automação
-- **n8n** · **Claude Code** · **Git / GitHub** · **Flowise**
+## Arquitetura
+- **Clean Architecture** · **DDD** · **Hexagonal** · **Event-Driven**
+- **Microservices** · **RESTful APIs** · **Multi-tenant**
+
+## Ferramentas
+- **Jest** · **Unit Testing** · **Swagger** · **n8n** · **Claude Code** · **Git / GitHub**
+
+## Metodologias Ágeis
+- **Scrum** · **Kanban**
 
 ---
 `;
@@ -43,29 +52,34 @@ export const techContent = `
 export const projectsContent = `
 # Projetos
 
-## Event-Snap
-Plataforma de gestão de eventos focada na interação com convidados.
+## Cloud Notification Gateway
+Ecossistema de microsserviços para roteamento de e-mail e SMS em larga escala.
 
-- **Auth:** JWT + verificação via SendGrid
-- **QR Codes** dinâmicos com tempo de expiração, vinculados a convites
-- **Upload** de imagens via Supabase Storage
-- **Redis** para validações temporárias
-- Endpoints documentados com **Swagger**
-- Arquitetura de **microserviços**
+- **Clean Architecture** com troca transparente de provedores via injeção de dependências
+- Provedores de e-mail: **AWS SES**, **SendGrid**, **Brevo**
+- Provedores de SMS: **Brevo**
+- **PostgreSQL** para audit logs e rastreabilidade de envios
+- Alta cobertura de testes com **Jest** (unitários e integração)
+- **Docker** para conteinerização e ambientes isolados
 
-## Cf-Sms-Dispatcher
-Serviço escalável para roteamento e disparo de mensagens SMS.
+## Event Snap
+Plataforma fullstack para gestão e captura de dados em eventos.
 
-- Filas de mensagens para entrega **assíncrona**
-- Monitoramento eficiente de status de disparo
-- Estruturado para alta disponibilidade e resiliência
+- Backend **NestJS** com **JWT**, geração de **QR Codes** dinâmicos e upload de arquivos
+- **Supabase** para armazenamento e banco de dados
+- Frontend em **React + Vite** com painéis administrativos responsivos
+- Documentação interativa com **Swagger**
+- Arquitetura de microserviços
 
-## Tools-Python
-Coleção de utilitários e scripts Python para automação de rotinas operacionais.
+## Scheduling Management API
+Motor backend para agendamentos e serviços B2B/SaaS.
 
-- Geração massiva de **SQL inserts**
-- Criação de senhas seguras
-- Geração automatizada de **QR Codes**
+- **RBAC** (Role-Based Access Control) e suporte a **multi-tenancy**
+- **JWT Blacklist** com **Redis** para invalidação ativa de sessões
+- **Rate Limiting** (Throttler) e proteção contra abusos
+- **Audit Logs** para rastreabilidade de ações sensíveis
+- Arquitetura modular com **NestJS** e **TypeORM**
+- **Docker Compose** para orquestração local
 
 ---
 `;
@@ -92,32 +106,68 @@ No terminal principal, você pode usar:
 ---
 `;
 
+export const certificationsContent = `
+# Cursos & Certificações
+
+## ⚙️ Backend, Infra & Bancos de Dados
+- **Formação Node.Js** — DIO
+- **NestJS Zero to Hero** — Udemy
+- **Swagger: documentando suas APIs** — Alura
+- **Banco de Dados** — B7Web
+- **Firebase** — B7Web
+- **Docker** — B7Web
+- **Linux** — Projeto Desenvolve
+
+## 💻 Linguagens & Fundamentos
+- **TypeScript** — B7Web
+- **JavaScript** — B7Web
+- **JavaScript: tipos, variáveis e funções** — Alura
+- **JavaScript: programação orientada a objetos** — Alura
+- **Lógica de programação** (séries) — Alura
+- **Python** — Projeto Desenvolve
+- **Programação Básica Web** — Projeto Desenvolve
+
+## 🤖 Inteligência Artificial & Dados
+- **Whatsapp + AI — MVP com Flowise, Typebot, Evolution API** — Udemy
+- **Imersão Avançada: BI de Ponta a Ponta** — Xperiun | Data Analytics
+- **AI for Devs** — Rocketseat
+
+## 🧠 Soft Skills & Liderança
+- **Habilidades Estratégicas para Líderes Transformadores** — LinkedIn
+- **Gestão Remota** — Escola Conquer
+- **Inteligência Emocional 2.0** — Escola Conquer
+- **Comunicação & Oratória** — Escola Conquer
+
+## 🛠️ Ferramentas & Versionamento
+- **Git/GitHub** — B7Web
+- **Microsoft Office Avançado** — Sigma Treinamentos
+
+---
+`;
+
 export const experienceContent = `
 # Experiência
 
-## ClubPetro — Back-end Developer Pleno
+## ClubPetro — Back-End Developer
 **Ago/2023 – presente** · ~2a 7m · Remoto
 
-- Desenvolvimento com **Node.js, TypeScript e NestJS**; arquitetura de microserviços na **GCP** (Cloud Functions)
-- **Kubernetes** para orquestração e **CI/CD**
-- **PostgreSQL** com queries otimizadas; **Python** para scripts de correção de dados em produção
+- **Node.js, TypeScript e NestJS** em microserviços na **GCP** (Cloud Functions); **Kubernetes** e CI/CD com Bitbucket
+- **PostgreSQL** com queries SQL otimizadas; **Python** para scripts de correção e integridade de dados em produção
+- Sustentação do sistema legado e desenvolvimento de novas funcionalidades, modernizando a base tecnológica
 - Ponto focal em incidentes críticos, divergências de dados e integrações sistêmicas
-- Construção de agentes de IA com **n8n** e **Flowise**; apoio em análise de viabilidade técnica
+- Apoio ao time de Produto em viabilidade técnica, refinamento de requisitos e estratégias de implementação
+- Automação de processos e agentes de IA com **n8n**, **Flowise** e bancos vetoriais
+- Práticas de **DevOps**: provisionamento e configuração de ambientes, redimensionamento de recursos, gestão de **VPN** e **FinOps** na GCP
 
-## AG Tecnologia — Back-end Developer
+## AG Tecnologia — Back-End Developer
 **Jan/2022 – Mai/2025** · ~3a 5m · Freelance · Remoto
 
-- APIs escaláveis e seguras com **NestJS, Express e Fastify**
-- **PostgreSQL, MySQL e Redis**; autenticação **JWT + Passport**
-- Testes unitários com **Jest**; automações e agentes inteligentes
-- Projetos para os setores de mineração, tecnologia, educação e varejo
-
-## ClubPetro — Líder de Suporte Técnico Sênior
-**Ago/2022 – Ago/2023** · ~1a 1m · Presencial
-
-- Automações de processos com **n8n** → ganho de eficiência de 20%
-- Dashboards estratégicos com **SQL + Google Data Studio**
-- Liderança de equipe; facilitação ágil (daily, review, retrospectiva)
+- APIs e sistemas com **NestJS, Express e Fastify**; Clean Architecture e Hexagonal
+- **TypeORM, Prisma e Drizzle**; **PostgreSQL, MongoDB, Redis e Supabase**
+- **RBAC**, JWT Blacklist, Rate Limiting e Audit Logs em sistemas SaaS
+- Integração com **Evolution API** (WhatsApp), webhooks e mensageria com **Kafka**
+- AI agents com **n8n** e **Claude Code**; testes com **Jest**
+- Projetos para mineração, tecnologia, educação e varejo
 
 ---
 `;

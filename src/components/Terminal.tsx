@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Laptop } from 'lucide-react';
 import TerminalWindow, { WIN_W, WIN_H } from './TerminalWindow';
 import MainTerminalContent from './MainTerminalContent';
 import Dock, { WindowState } from './Dock';
 import Markdown from 'react-markdown';
-import { aboutContent, techContent, projectsContent, contactContent, experienceContent } from '../data/content';
+import { aboutContent, techContent, projectsContent, contactContent, experienceContent, certificationsContent } from '../data/content';
 
 const STAGGER = 30;
 
@@ -31,7 +32,11 @@ const EASTER_EGG_PHRASES = [
   '{ } !== []',
 ];
 
-const Terminal: React.FC = () => {
+interface TerminalProps {
+  onBack: () => void;
+}
+
+const Terminal: React.FC<TerminalProps> = ({ onBack }) => {
   const [windows, setWindows] = useState<WindowState[]>([
     { id: 'main', title: 'arthur-gomes', isOpen: true, isMinimized: false, isMaximized: false, type: 'main' },
     { id: 'sobre', title: 'sobre-mim — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: aboutContent },
@@ -39,6 +44,7 @@ const Terminal: React.FC = () => {
     { id: 'projetos', title: 'projetos — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: projectsContent },
     { id: 'contato', title: 'contato — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: contactContent },
     { id: 'experiencia', title: 'experiencia — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: experienceContent },
+    { id: 'cursos', title: 'cursos — -zsh', isOpen: false, isMinimized: false, isMaximized: false, type: 'content', content: certificationsContent },
   ]);
 
   const [activeWindowId, setActiveWindowId] = useState<string>('main');
@@ -109,7 +115,17 @@ const Terminal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 w-screen h-screen bg-black overflow-hidden">
-      {/* Background Easter Egg */}
+      <motion.button
+        onClick={onBack}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        title="Abrir versão Website"
+        className="fixed top-3 right-4 z-[200] flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-white/30 hover:text-white/80 hover:bg-white/10 transition-colors cursor-pointer select-none"
+      >
+        <span>Visualizar Website</span>
+        <Laptop size={14} />
+      </motion.button>
+
       <AnimatePresence mode="wait">
         {areAllWindowsClosed && (
           <motion.div

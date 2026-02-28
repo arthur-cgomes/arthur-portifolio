@@ -12,15 +12,11 @@ type HistoryEntry = {
 
 const COMMANDS = [
   'help', 'ls', 'whoami', 'about', 'projects', 'contact',
-  'skills', 'tech', 'experience', 'exp', 'neofetch', 'clear',
+  'skills', 'tech', 'experience', 'exp', 'courses', 'neofetch', 'clear',
   'open github', 'open linkedin', 'open email',
 ];
 
-const LINKS = {
-  github: 'https://github.com/arthur-cgomes',
-  linkedin: 'https://www.linkedin.com/in/arthur-gomes-701549193/',
-  email: 'mailto:contato.arthurdev@gmail.com',
-};
+import { LINKS } from '../data/links';
 
 const startTime = Date.now();
 
@@ -33,14 +29,14 @@ function getUptime(): string {
 }
 
 const Neofetch: React.FC = () => (
-  <div className="flex gap-6 flex-wrap">
+  <div className="flex gap-4 items-start">
     <pre className="text-[#33ff00] leading-tight text-xs shrink-0 select-none">{`  █████╗  ██████╗
  ██╔══██╗██╔════╝
  ███████║██║  ███╗
  ██╔══██║██║   ██║
  ██║  ██║╚██████╔╝
  ╚═╝  ╚═╝ ╚═════╝`}</pre>
-    <div className="text-sm leading-6">
+    <div className="text-sm leading-6 min-w-0">
       <p>
         <span className="text-white font-bold">arthur</span>
         <span className="text-white/40">@</span>
@@ -51,9 +47,12 @@ const Neofetch: React.FC = () => (
       <p><span className="text-[#33ff00]">Shell</span><span className="text-white/40">: </span>zsh (simulado)</p>
       <p><span className="text-[#33ff00]">Role</span><span className="text-white/40">: </span>Back-End Developer</p>
       <p><span className="text-[#33ff00]">Languages</span><span className="text-white/40">: </span>TypeScript, Node.js, Python</p>
-      <p><span className="text-[#33ff00]">Frameworks</span><span className="text-white/40">: </span>NestJS, Fastify, Express</p>
-      <p><span className="text-[#33ff00]">Cloud</span><span className="text-white/40">: </span>GCP, AWS, Kubernetes</p>
-      <p><span className="text-[#33ff00]">Projects</span><span className="text-white/40">: </span>3+</p>
+      <p><span className="text-[#33ff00]">Frameworks</span><span className="text-white/40">: </span>NestJS, Express, Fastify, React</p>
+      <p><span className="text-[#33ff00]">Cloud</span><span className="text-white/40">: </span>GCP, AWS, K8s, Cloud Tasks, Pub/Sub</p>
+      <p><span className="text-[#33ff00]">Databases</span><span className="text-white/40">: </span>PostgreSQL, MySQL, MongoDB, Redis, Supabase</p>
+      <p><span className="text-[#33ff00]">ORMs</span><span className="text-white/40">: </span>TypeORM, Prisma, Drizzle</p>
+      <p><span className="text-[#33ff00]">Extras</span><span className="text-white/40">: </span>Kafka, RBAC, Clean Arch, AI Agents</p>
+      <p><span className="text-[#33ff00]">Projects</span><span className="text-white/40">: </span>3+ (Cloud Notif. Gateway, Event Snap, Scheduling API)</p>
       <p><span className="text-[#33ff00]">Uptime</span><span className="text-white/40">: </span>{getUptime()}</p>
       <div className="flex gap-1 mt-2">
         {[
@@ -77,6 +76,7 @@ const HelpOutput: React.FC = () => (
       ['projects', 'abre Projetos'],
       ['skills / tech', 'abre Tecnologias'],
       ['experience / exp', 'abre Experiência'],
+      ['courses', 'abre Cursos & Certificações'],
       ['contact', 'abre Contato'],
       ['neofetch', 'exibe informações do sistema'],
       ['open github', 'abre o GitHub em nova aba'],
@@ -94,7 +94,7 @@ const HelpOutput: React.FC = () => (
 
 const LsOutput: React.FC = () => (
   <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-    {['sobre/', 'projetos/', 'tecnologias/', 'experiencia/', 'contato/'].map((name) => (
+    {['sobre/', 'projetos/', 'tecnologias/', 'experiencia/', 'cursos/', 'contato/'].map((name) => (
       <span key={name} className="text-[#33ff00]">{name}</span>
     ))}
   </div>
@@ -182,6 +182,12 @@ const MainTerminalContent: React.FC<MainTerminalContentProps> = ({ onNavigate, i
       return;
     }
 
+    if (cmd === 'courses') {
+      addEntry(raw, <p className="text-white/70 text-sm">Abrindo <span className="text-[#33ff00]">cursos</span>...</p>);
+      setTimeout(() => onNavigate('cursos'), 300);
+      return;
+    }
+
     if (cmd === 'contact') {
       addEntry(raw, <p className="text-white/70 text-sm">Abrindo <span className="text-[#33ff00]">contato</span>...</p>);
       setTimeout(() => onNavigate('contato'), 300);
@@ -261,7 +267,6 @@ const MainTerminalContent: React.FC<MainTerminalContentProps> = ({ onNavigate, i
       className="flex flex-col h-full"
       onClick={() => inputRef.current?.focus()}
     >
-      {/* Histórico de saídas */}
       <div className="flex-1 overflow-y-auto space-y-3 pb-2">
         {history.map((entry, i) => (
           <div key={i}>
@@ -279,7 +284,6 @@ const MainTerminalContent: React.FC<MainTerminalContentProps> = ({ onNavigate, i
         <div ref={bottomRef} />
       </div>
 
-      {/* Linha de prompt */}
       <div className="flex items-center gap-2 pt-2 border-t border-white/10 shrink-0">
         <span className="text-white/40 text-sm whitespace-nowrap select-none">
           arthur@portfolio ~{' '}

@@ -68,7 +68,6 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
       }
       onClick={onClick}
     >
-      {/* Title Bar */}
       <div
         className={`h-8 bg-[#2d2d2d] flex items-center px-4 relative border-b border-black/20 shrink-0 select-none ${
           !isMaximized ? 'cursor-grab active:cursor-grabbing' : ''
@@ -106,7 +105,6 @@ const TerminalWindow: React.FC<TerminalWindowProps> = ({
         </div>
       </div>
 
-      {/* Content Area */}
       <div className="flex-1 p-4 overflow-y-auto text-sm md:text-base leading-relaxed selection:bg-green-500/30 font-bold relative scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/20 hover:scrollbar-thumb-white/30">
         {children}
       </div>
